@@ -253,3 +253,49 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 经办视角 */
+.operator-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: #173c32; color: #e7f0ea; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+}
+.operator-identity { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.operator-label { color: #9fc0b0; font-size: 12px; }
+.credential-id {
+  font-family: "IBM Plex Mono", monospace; font-size: 11px; background: #0f2c24;
+  border-radius: 6px; padding: 2px 8px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.credential-source { color: #9fc0b0; font-size: 12px; }
+.operator-login { display: flex; gap: 8px; flex: 1 1 240px; }
+.operator-login input { flex: 1; min-width: 0; border-radius: 6px; border: 1px solid #9eafa4; padding: 7px 10px; }
+.btn.sm { min-height: 32px; padding: 4px 12px; font-size: 12px; }
+.operator-bar .btn.ghost { color: #d5e4db; border-color: #4b6b5e; background: transparent; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.ok-text { color: #1c7a4d; }
+
+.inbox-panel {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  margin-bottom: 16px;
+}
+.inbox-panel h3 { margin: 4px 0 10px; font-size: 15px; }
+.inbox-list, .lock-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.inbox-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #fafcfb;
+}
+.inbox-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.inbox-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag {
+  font-size: 11px; border-radius: 999px; padding: 2px 9px; background: #fef3e2; color: #ab6e29;
+  border: 1px solid #eccfa1;
+}
+.tag.locked { background: #e9f3ec; color: #1c7a4d; border-color: #b7dcc4; }
+.trace-message { font-size: 13px; background: #f4f8f5; border-radius: 8px; padding: 10px 12px; }
+.error-text { color: #b42318; }
+
+@media (max-width: 720px) {
+  .operator-bar { align-items: stretch; }
+  .operator-login { flex-basis: 100%; }
+  .inbox-item { align-items: flex-start; flex-direction: column; }
+}

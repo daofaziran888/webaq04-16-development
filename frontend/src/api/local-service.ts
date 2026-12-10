@@ -44,6 +44,18 @@ export function createEntry(key: string, values: Record<string, string>): Action
     pending: true,
     abnormal: false,
   }
+  // 经办扩展字段的登记默认值
+  if (key === 'handover') {
+    entry['领取状态'] = '待领取'
+    entry['实际接手人'] = ''
+    entry['关联回执'] = '—'
+  }
+  if (key === 'plan') {
+    entry['待办状态'] = '无待办'
+    entry['待办归属'] = ''
+    entry['关联回执'] = '—'
+  }
+  entry['生效版本'] = '1'
   saveRows(key, [...rows, entry])
   return { ok: true, message: `${meta.entity}已登记` }
 }
@@ -65,6 +77,14 @@ export function runAction(key: string, id: number, action: string): ActionResult
     if (!link || listRows(hold.source).some(row => row[hold.match_field] === link && row.status === hold.source_status)) {
       return { ok: false, message: hold.message }
     }
+  }
+  // 巡线交接：已确认归属的记录只读，任何通用动作都不得改动这笔归属。
+  if (key === 'handover' && String(rows[index]['领取状态'] ?? '') === '已签收') {
+    return { ok: false, message: '该交接已签收并锁定归属，其他班组只能查看，不能再改动' }
+  }
+  // 巡线安排：待办只能由经办服务按实际接手人流转，通用动作不得改待办。
+  if (key === 'plan' && String(rows[index]['待办状态'] ?? '无待办') !== '无待办') {
+    return { ok: false, message: '该安排存在交接生成的待办，请到经办视角由实际接手人办理' }
   }
   const lastStatus = meta.statuses[meta.statuses.length - 1]
   const updated: EntryRow = {

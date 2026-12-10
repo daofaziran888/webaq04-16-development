@@ -37,3 +37,31 @@ export type OverviewResult = {
   cards: { label: string; value: number }[]
   modules: { name: string; created: number; pending: number; abnormal: number }[]
 }
+
+/** 巡线交接签出的经办凭据：一个窗口同一时刻只持有一个人的凭据。 */
+export type OperatorSession = {
+  person: string
+  credentialId: string
+  credential: string
+  source: string
+  issuedAt: string
+  /** 按回执补齐凭据时，记录赋予资格的那笔有效回执。 */
+  sourceReceiptId?: string
+}
+
+/** 交接回执：每次签收/转交都留痕，是取得办理资格的唯一凭据链。 */
+export type HandoverReceipt = {
+  receiptId: string
+  handoverId: number
+  sequence: number
+  fromPerson: string
+  toPerson: string
+  segment: string
+  planRegNo: string
+  action: '签收' | '转交'
+  status: '有效' | '已失效'
+  credentialId: string
+  sourceReceiptId: string
+  createdAt: string
+  note: string
+}
